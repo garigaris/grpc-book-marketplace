@@ -64,7 +64,7 @@ docker compose exec marketplace python -m pytest -q
 docker compose down
 ```
 
-Дождитесь открытия Swagger UI перед интеграционными тестами. В контейнерах Marketplace обращается к `recommendations:50051` по внутренней сети Docker. На компьютере порт Marketplace доступен по адресу `127.0.0.1:8000`.
+Перед интеграционными тестами дождитесь, пока запрос curl из предыдущего раздела вернёт книги. В контейнерах Marketplace обращается к `recommendations:50051` по внутренней сети Docker. На компьютере порт Marketplace доступен по адресу `127.0.0.1:8000`.
 
 ## Файлы проекта
 

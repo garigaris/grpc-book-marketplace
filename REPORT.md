@@ -56,3 +56,24 @@ content-type: application/json
 Recommendations: 5 passed
 Marketplace:     2 passed
 ```
+
+## Проверка в Docker
+
+Оба образа собраны из Dockerfile на базе `python:3.12-slim`. Контейнеры запущены локально через Colima с Docker Engine 28.4.0 и Docker Compose 5.8.1. В образах генерация выполняется из того же файла `.proto`.
+
+```bash
+docker compose up --build -d
+docker compose ps
+docker compose exec recommendations python -m pytest -q
+docker compose exec marketplace python -m pytest -q
+```
+
+`docker compose ps` показал оба активных сервиса. Marketplace был доступен по адресу `127.0.0.1:8000`. Запрос с `category=science_fiction&max_results=2` вернул `200 OK` и две книги:
+
+```json
+[{"id":8,"title":"Solaris"},{"id":6,"title":"Ender's Game"}]
+```
+
+В контейнерах также прошли 5 тестов Recommendations и 2 теста Marketplace. После `docker compose stop recommendations` тот же API вернул `503 Service Unavailable`. Затем контейнеры и сеть остановлены командой `docker compose down`.
+
+Отдельно проверен ручной запуск через `docker run`: оба контейнера подключены к общей сети, а hostname gRPC-сервиса задан в `RECOMMENDATIONS_HOST`. Запрос к Marketplace вернул `200 OK` и две рекомендации.
