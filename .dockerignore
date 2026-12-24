@@ -1,0 +1,8 @@
+**/__pycache__
+**/.pytest_cache
+**/*_pb2.py
+**/*_pb2.pyi
+**/*_pb2_grpc.py
+.git
+.venv
+**/.DS_Store
